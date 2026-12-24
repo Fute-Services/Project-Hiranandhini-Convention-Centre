@@ -165,11 +165,11 @@ export default function Interface() {
               </button>
             ))}
           </div>
-          <button type="button" className="cta" onClick={() => go('film')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            <span>Watch the walkthrough</span>
-          </button>
         </div>
+        <button type="button" className="cta" onClick={() => go('film')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <span>Walkthrough</span>
+        </button>
       </section>
 
       <section id="space" className={`view${on('space')}`} aria-label="Space detail">
@@ -232,14 +232,10 @@ export default function Interface() {
       </section>
 
       <header className="top">
-        <div className="brand">
-          <div className="eyebrow">Alibaug</div>
-          <div className="brand-name">Hiranandhini Convention Centre</div>
-        </div>
-        <nav className="seg glass" aria-label="Views">
-          <button type="button" aria-pressed={view !== 'film'} onClick={() => go('plan')}>Master plan</button>
-          <button type="button" aria-pressed={view === 'film'} onClick={() => go('film')}>Walkthrough</button>
-        </nav>
+        <p className="brand-name">
+          Hiranandhini Convention Centre
+          <small>Alibaug</small>
+        </p>
       </header>
     </div>
   )
