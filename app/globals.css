@@ -22,9 +22,9 @@ h1,h2,p{margin:0}
 
 /* header */
 .top{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px var(--rail-inset) 36px;background:linear-gradient(rgba(12,20,19,.78),rgba(12,20,19,0));pointer-events:none}
-/* same title style as the Hiranandani Villa site */
-.brand-name{display:flex;align-items:center;font:400 clamp(17px,1.68vw,24px)/1.1 var(--display);letter-spacing:.055em;text-transform:uppercase;white-space:nowrap}
-.brand-name small{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.85);color:#fce29f;font-size:1em;line-height:1.6}
+/* title style of the Hiranandani Sands main site, slightly smaller */
+.brand-name{display:flex;align-items:center;gap:14px;min-height:40px;color:#fff;font:400 clamp(15px,1.4vw,23px)/1.1 var(--display);letter-spacing:.055em;text-transform:uppercase;text-shadow:0 1px 3px #000a,0 2px 14px #0008;white-space:nowrap}
+.brand-name small{padding-left:14px;border-left:1px solid #fffc;color:#ffe2a3;font-size:1em}
 
 /* side rails: same glass navigation as the Hiranandani Villa and Azure Bay sites */
 .rail{position:absolute;left:var(--rail-inset);top:50%;z-index:30;transform:translateY(-50%);width:64px;max-height:calc(100% - 120px);overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:4px;padding:2px 2px 8px}
