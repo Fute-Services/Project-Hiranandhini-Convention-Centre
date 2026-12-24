@@ -1,6 +1,7 @@
 :root{
   --ink:#0c1413; --ivory:#f4eee2; --accent:#e3b56a; --on-accent:#1a1407;
   --glass:rgba(12,20,19,.68); --line:rgba(244,238,226,.18); --muted:rgba(244,238,226,.78);
+  --rail-inset:clamp(12px,2vw,40px); --rail-space:calc(var(--rail-inset) + 88px);
   --display:var(--font-marcellus),Georgia,'Times New Roman',serif;
   --ui:var(--font-instrument),system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -15,20 +16,29 @@ h1,h2,p{margin:0}
 .view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 .view.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:4px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .display{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:.01em}
 
 /* header */
-.top{position:absolute;top:0;left:0;right:0;z-index:30;padding:20px 24px 36px;background:linear-gradient(rgba(12,20,19,.78),rgba(12,20,19,0));pointer-events:none}
+.top{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px var(--rail-inset) 36px;background:linear-gradient(rgba(12,20,19,.78),rgba(12,20,19,0));pointer-events:none}
 /* same title style as the Hiranandani Villa site */
 .brand-name{display:flex;align-items:center;font:400 clamp(17px,1.68vw,24px)/1.1 var(--display);letter-spacing:.055em;text-transform:uppercase;white-space:nowrap}
 .brand-name small{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.85);color:#fce29f;font-size:1em;line-height:1.6}
-.seg{display:flex;gap:4px;padding:4px}
-.seg button{min-height:44px;padding:0 16px;white-space:nowrap;background:transparent;border:0;border-radius:2px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
-.seg button:hover{background:rgba(244,238,226,.12)}
-.seg button[aria-pressed="true"]{background:var(--ivory);color:var(--ink)}
-.seg .count{font-size:12px;font-weight:500;opacity:.78}
+
+/* side rails: same glass navigation as the Hiranandani Villa and Azure Bay sites */
+.rail{position:absolute;left:var(--rail-inset);top:50%;z-index:30;transform:translateY(-50%);width:64px;max-height:calc(100% - 120px);overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:4px;padding:2px 2px 8px}
+.rail,.home-link{border:1px solid rgba(255,255,255,.82);border-radius:32px;background:linear-gradient(145deg,rgba(255,253,243,.91),rgba(246,239,227,.8));box-shadow:0 12px 34px rgba(5,44,45,.22),inset 0 1px 2px rgba(255,255,255,.9);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);color:#153b3e}
+.rail button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:58px;padding:5px 0;border:1px solid transparent;border-radius:28px;background:transparent;font-size:8px;line-height:1.25;font-weight:600;text-align:center}
+.rail button:hover{border-color:#fff;background:rgba(255,253,245,.72)}
+.rail button[aria-current]{border-color:#fff;background:linear-gradient(145deg,#fffdf5,#e9d6ad);box-shadow:0 2px 8px rgba(38,63,49,.11)}
+.rail svg{flex:none;width:34px;height:34px;padding:6px;border:1px solid rgba(21,59,62,.16);border-radius:50%}
+.rail svg,.home-link svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rail button[aria-current] svg{background:#153b3e;border-color:#153b3e;color:#fffdf5}
+.rail button:focus-visible,.home-link:focus-visible{outline:2px solid #153b3e;outline-offset:-3px}
+.home-link{flex:none;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-size:12px;font-weight:600;text-decoration:none}
+.home-link:hover{background:#fffdf5}
+.home-link svg{width:18px;height:18px}
 
 /* plan */
 .stage{position:absolute;left:50%;top:50%;width:max(100%,calc(100vh * 16 / 9));width:max(100%,calc(100dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
@@ -46,11 +56,15 @@ h1,h2,p{margin:0}
 .spot:hover button,.spot:focus-within button,.spot.on button{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:scale(1.08)}
 .spot:hover .tip,.spot:focus-within .tip,.spot.on .tip{opacity:1}
 
-.panel{position:absolute;left:24px;top:116px;z-index:20;width:min(360px,calc(100% - 48px));max-height:calc(100% - 250px);overflow:auto;padding:28px;display:flex;flex-direction:column;gap:14px}
-.panel h1{font-size:38px}
-.panel h2{font-size:32px}
-.panel p{color:rgba(244,238,226,.88);text-wrap:pretty}
-.panel .hint{font-size:13px;color:var(--muted)}
+/* centred on the rail beside it */
+.panel{position:absolute;left:var(--rail-space);top:0;bottom:0;margin:auto 0;z-index:20;width:312px;height:fit-content;max-height:calc(100% - 180px);overflow:auto;padding:26px}
+.panel .eyebrow{padding-right:36px;font-size:10px}
+.panel h1,.panel h2{margin:10px 0 14px;font-size:28px}
+.panel p{font-size:14px;line-height:1.65;color:rgba(244,238,226,.88);text-wrap:pretty}
+.panel .hint{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.panel-close{position:absolute;right:12px;top:12px;width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;border:0;border-radius:50%}
+.panel-close:hover{background:rgba(244,238,226,.14)}
+.panel-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .ghost{align-self:flex-start;min-height:44px;padding:0 16px;background:transparent;border:1px solid rgba(244,238,226,.4);border-radius:2px;font-size:14px;font-weight:600}
 .ghost:hover{background:rgba(244,238,226,.12)}
 .rows{display:flex;flex-direction:column}
@@ -58,21 +72,16 @@ h1,h2,p{margin:0}
 .rows button:hover,.rows button:focus-visible{background:rgba(244,238,226,.12)}
 .rows b{font-size:15px;font-weight:600}
 .rows span{font-size:13px;color:var(--muted);white-space:nowrap}
-.pill{min-height:44px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.pill{border-radius:999px;min-height:44px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .pill:hover{background:rgba(12,20,19,.86)}
 .pill svg,.step svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#panelShow{position:absolute;left:24px;top:116px;z-index:20;padding:0 16px}
+#panelShow{position:absolute;left:var(--rail-space);top:0;bottom:0;margin:auto 0;height:44px;z-index:20;padding:0 16px}
 
-.dock{position:absolute;left:24px;right:24px;bottom:24px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
-.dock .seg{flex-wrap:wrap;justify-content:center}
-.cta{position:absolute;right:24px;top:calc(50% - 26px);z-index:20;min-height:52px;padding:0 22px 0 18px;display:flex;align-items:center;gap:10px;white-space:nowrap;background:var(--accent);color:var(--on-accent);border:0;border-radius:4px;font-size:15px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .2s}
-.cta:hover{transform:translateY(-2px)}
-.cta svg{width:18px;height:18px;fill:currentColor}
 
 /* space */
 #space .scrim-b{height:60%;background:linear-gradient(rgba(12,20,19,0),rgba(12,20,19,.82))}
-#back{position:absolute;left:24px;top:116px;z-index:5}
-.sheet{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+#back{position:absolute;left:var(--rail-space);top:116px;z-index:5}
+.sheet{position:absolute;left:var(--rail-space);right:var(--rail-inset);bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .info{width:min(440px,100%);padding:26px 28px;display:flex;flex-direction:column;gap:10px}
 .info h2{font-size:36px}
 .info p{color:rgba(244,238,226,.9);text-wrap:pretty}
@@ -84,7 +93,7 @@ h1,h2,p{margin:0}
 .step b{display:block;font-size:14px;font-weight:600}
 .thumbs{display:flex;gap:6px;padding:6px}
 .thumbs:empty{display:none}
-.thumbs button{width:104px;height:62px;padding:0;overflow:hidden;background:var(--ink);border:2px solid rgba(244,238,226,.3);border-radius:2px}
+.thumbs button{width:104px;height:62px;padding:0;overflow:hidden;background:var(--ink);border:2px solid rgba(244,238,226,.3);border-radius:14px}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block;opacity:.72}
 .thumbs button[aria-pressed="true"]{border-color:var(--accent)}
 .thumbs button[aria-pressed="true"] img,.thumbs button:hover img{opacity:1}
@@ -100,7 +109,7 @@ h1,h2,p{margin:0}
 #filmNote code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:2px 6px;background:rgba(244,238,226,.14);border-radius:2px}
 #vid{position:absolute;inset:0;width:100%;height:100%;background:#000;display:none;z-index:4}
 #film.playing #vid{display:block}
-#filmClose{position:absolute;left:24px;top:116px;z-index:6;display:none}
+#filmClose{position:absolute;left:var(--rail-inset);top:116px;z-index:6;display:none}
 #film.playing #filmClose{display:flex}
 
 @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2);opacity:0}}
@@ -109,15 +118,16 @@ h1,h2,p{margin:0}
   .top{padding:14px 16px 28px}
   .brand-name{display:block;white-space:normal}
   .brand-name small{display:block;margin:4px 0 0;padding:0;border:0;font-size:.8em;line-height:1.2}
-  .cta{right:16px;top:auto;bottom:88px}
-  .panel,#panelShow,#back,#filmClose{left:16px;top:104px}
+  .panel,#panelShow,#back,#filmClose{left:16px;top:104px;bottom:auto;margin:0}
   .panel{width:calc(100% - 32px);padding:20px;max-height:calc(100% - 300px)}
-  .panel h1{font-size:30px}.panel h2{font-size:26px}
-  .dock,.sheet{left:16px;right:16px;bottom:16px}
-  .dock .seg{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto}
+  .sheet{left:16px;right:16px;bottom:100px}
   .info{padding:20px}.info h2{font-size:28px}
   .film-c h2{font-size:34px}
   .thumbs button{width:76px;height:48px}
+  .home-link{width:40px;padding:0}.home-link span{display:none}
+  /* phones: the rail becomes a bar along the bottom */
+  .rail{left:8px;right:8px;top:auto;bottom:12px;width:auto;max-height:none;transform:none;flex-direction:row;gap:0;padding:2px}
+  .rail button{flex:1 1 0;min-width:0;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -127,8 +137,6 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webki
 button{transition:transform .35s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease),box-shadow .35s var(--ease);will-change:transform}
 button:active{transform:scale(.95);transition-duration:.12s}
 .spot button:active{transform:scale(.92)}
-.cta:hover{transform:translateY(-2px) scale(1.02)}
-.cta:active{transform:scale(.96)}
 .play:hover{transform:scale(1.08)}
 .play:active{transform:scale(.94)}
 

@@ -1,12 +1,13 @@
 export const FILM_SRC = '/walkthrough.mp4'
+export const SANDS_URL = 'https://sands-glass-gallery.vercel.app'
 
-export type Cat = { id: string; label: string; icon?: string }
+export type Cat = { id: string; label: string; icon: string }
 export type Space = { id: string; cat: string; name: string; floor: string; x: number; y: number; shots: string[]; desc: string }
 
 export const IMG: Record<string, string> = {"cam-03-waiting-lounge": "/images/img01.jpg", "cam-05-conference-hall": "/images/img02.jpg", "cam-07-salon": "/images/img03.jpg", "cam-10-yoga": "/images/img04.jpg", "cam-11-indoor-games": "/images/img05.jpg", "cam-13-badminton-court": "/images/img06.jpg", "cam-15-padel-court": "/images/img07.jpg", "cam-17-business-centre": "/images/img08.jpg", "cam1": "/images/img09.jpg", "cam10": "/images/img10.jpg", "cam11": "/images/img11.jpg", "cam12": "/images/img12.jpg", "cam13": "/images/img13.jpg", "cam14": "/images/img14.jpg", "cam15": "/images/img15.jpg", "cam16": "/images/img16.jpg", "cam17": "/images/img17.jpg", "cam2": "/images/img18.jpg", "cam3": "/images/img19.jpg", "cam5": "/images/img20.jpg", "cam6": "/images/img21.jpg", "cam7": "/images/img22.jpg", "cam8": "/images/img23.jpg", "cam9": "/images/img24.jpg"};
 
 export const CATS: Cat[] = [
-  { id: 'all',      label: 'Master Plan' },
+  { id: 'all',      label: 'Master Plan',       icon: 'M4 4h7v7H4V4zM13 4h7v4h-7V4zM13 10h7v10h-7V10zM4 13h7v7H4v-7z' },
   { id: 'arrival',  label: 'Arrival',           icon: 'M5 21V10a7 7 0 0 1 14 0v11M3 21h18M9 21v-6a3 3 0 0 1 6 0v6' },
   { id: 'events',   label: 'Events & Business', icon: 'M3 4h18M5 4v10h14V4M12 14v4M8 21l4-3 4 3' },
   { id: 'dining',   label: 'Dining',            icon: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 5s1 4 3 4V3zM17 12v9' },

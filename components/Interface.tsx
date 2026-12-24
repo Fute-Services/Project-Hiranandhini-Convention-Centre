@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import LiveImage from './LiveImage'
 import SpaceStill from './SpaceStill'
-import { CATS, FILM_SRC, IMG, SPACES } from '@/lib/data'
+import { CATS, FILM_SRC, IMG, SANDS_URL, SPACES } from '@/lib/data'
 
 type View = 'plan' | 'space' | 'film'
 const catById = Object.fromEntries(CATS.map((c) => [c.id, c]))
@@ -58,6 +58,7 @@ export default function Interface() {
     setPick(null)
     setHover(null)
     setPanelOn(true)
+    go('plan')
   }
 
   const onFilmError = () => {
@@ -93,6 +94,7 @@ export default function Interface() {
   }, [view, idx, space, total])
 
   const shownCount = SPACES.filter((s) => cat === 'all' || s.cat === cat).length
+  const current = view === 'film' ? null : view === 'space' ? space.cat : cat
   const on = (v: View) => (view === v ? ' on' : '')
 
   return (
@@ -110,7 +112,7 @@ export default function Interface() {
                 style={{ left: `${s.x}%`, top: `${s.y}%`, ['--i' as string]: i }}
               >
                 <button type="button" aria-label={`Open ${s.name}, ${s.floor}`} onClick={() => openSpace(i)}>
-                  <Icon d={catById[s.cat].icon!} />
+                  <Icon d={catById[s.cat].icon} />
                 </button>
                 <div className="tip">
                   <b>{s.name}</b>
@@ -126,16 +128,16 @@ export default function Interface() {
           {cat === 'all' ? (
             <div key="all" className="swap">
               <div className="eyebrow">Interactive master plan</div>
-              <h1 className="display" style={{ marginTop: 14 }}>Explore the centre</h1>
-              <p style={{ marginTop: 14 }}>
+              <h1 className="display">Explore the centre</h1>
+              <p>
                 A convention and leisure destination in Alibaug, set beneath a copper dome. Three floors bring together a convention hall, conference rooms, restaurants, sports courts, a pool and a wellness floor.
               </p>
-              <p className="hint" style={{ marginTop: 14 }}>Select a marker on the plan to step inside, or filter the spaces below.</p>
+              <p className="hint">Select a marker on the plan to step inside, or filter the spaces from the menu.</p>
             </div>
           ) : (
             <div key={cat} className="swap">
               <div className="eyebrow">{shownCount} spaces</div>
-              <h2 className="display" style={{ margin: '14px 0' }}>{catById[cat].label}</h2>
+              <h2 className="display">{catById[cat].label}</h2>
               <div className="rows">
                 {SPACES.map((s, i) =>
                   s.cat !== cat ? null : (
@@ -158,25 +160,12 @@ export default function Interface() {
               </div>
             </div>
           )}
-          <button type="button" className="ghost" onClick={() => setPanelOn(false)}>Hide this panel</button>
+          <button type="button" className="panel-close" aria-label="Hide this panel" onClick={() => setPanelOn(false)}>
+            <Icon d="M6 6l12 12M18 6L6 18" />
+          </button>
         </div>
         <button type="button" className={`glass pill${panelOn ? ' away' : ''}`} id="panelShow" tabIndex={panelOn ? -1 : 0} onClick={() => setPanelOn(true)}>
           Show details
-        </button>
-
-        <div className="dock">
-          <div className="seg glass" role="group" aria-label="Filter the spaces by type">
-            {CATS.map((c) => (
-              <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => pickCat(c.id)}>
-                <span>{c.label}</span>
-                <span className="count">{c.id === 'all' ? total : SPACES.filter((s) => s.cat === c.id).length}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <button type="button" className="cta" onClick={() => go('film')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-          <span>Walkthrough</span>
         </button>
       </section>
 
@@ -244,7 +233,28 @@ export default function Interface() {
           Hiranandhini Convention Centre
           <small>Alibaug</small>
         </p>
+        {!playing && (
+          <a className="home-link" href={SANDS_URL} aria-label="Back to Home">
+            <Icon d="M9 14L4 9l5-5M4 9h10a5 5 0 010 10h-3" />
+            <span>Back to Home</span>
+          </a>
+        )}
       </header>
+
+      {!playing && (
+        <nav className="rail" aria-label="Main menu">
+          {CATS.map((c) => (
+            <button key={c.id} type="button" aria-current={current === c.id ? 'page' : undefined} onClick={() => pickCat(c.id)}>
+              <Icon d={c.icon} />
+              <span>{c.label}</span>
+            </button>
+          ))}
+          <button type="button" aria-current={view === 'film' ? 'page' : undefined} onClick={() => go('film')}>
+            <Icon d="M8 5l11 7-11 7V5z" />
+            <span>Walkthrough</span>
+          </button>
+        </nav>
+      )}
     </div>
   )
 }
